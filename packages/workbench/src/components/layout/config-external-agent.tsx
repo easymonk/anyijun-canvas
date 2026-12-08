@@ -8,8 +8,8 @@ import { useCopyText } from "@workbench/hooks/use-copy-text";
 import { useCanvasMcpStore } from "@workbench/stores/use-canvas-mcp-store";
 import "./config-network.css";
 
-const agentCommand = "npx -y @basketikun/infinite-canvas@latest serve";
-const npxMcp = { command: "npx", args: ["-y", "@basketikun/infinite-canvas@latest", "mcp"] };
+const agentCommand = "npx -y @anyijun/canvas@latest serve";
+const npxMcp = { command: "npx", args: ["-y", "@anyijun/canvas@latest", "mcp"] };
 
 export function ConfigExternalAgent() {
     const copyText = useCopyText();
@@ -18,7 +18,7 @@ export function ConfigExternalAgent() {
     const error = useCanvasMcpStore((state) => state.error);
     const [mcp, setMcp] = useState(npxMcp);
     useEffect(() => { if (storage.kind === "server") void fetch("/config").then((response) => response.json()).then((config) => { if (config.mcp) setMcp(config.mcp); }); }, []);
-    const mcpConfig = JSON.stringify({ mcpServers: { "infinite-canvas": mcp } }, null, 2);
+    const mcpConfig = JSON.stringify({ mcpServers: { "anyijun-canvas": mcp } }, null, 2);
     const status = connected ? "Agent 连接已就绪" : enabled && !error ? "正在连接…" : "尚未连接";
 
     if (storage.kind !== "server") return (

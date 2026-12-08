@@ -1,0 +1,29 @@
+name: Publish npm package
+
+# 打 tag（v*）时用 OIDC 可信发布把 @anyijun/canvas 发到 npm，不需要任何长期 token。
+on:
+    push:
+        tags: ["v*"]
+    workflow_dispatch:
+
+permissions:
+    id-token: write # OIDC 交换 npm 短期凭证，必须
+    contents: read
+
+jobs:
+    publish:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: pnpm/action-setup@v4
+              with:
+                  package_json_file: package.json
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 24
+                  registry-url: https://registry.npmjs.org
+                  package-manager-cache: false
+            - run: pnpm install --frozen-lockfile
+            - name: Publish
+              run: npm publish --access public
+              working-directory: apps/cli

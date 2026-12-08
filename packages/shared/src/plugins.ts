@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { maxSatisfying, satisfies } from "semver";
 
-export const DEFAULT_PLUGIN_REGISTRY = "https://raw.githubusercontent.com/basketikun/infinite-canvas/plugins-dist-v1/index.json";
+export const DEFAULT_PLUGIN_REGISTRY = "https://raw.githubusercontent.com/easymonk/anyijun-canvas/plugins-dist-v1/index.json";
 /** 宿主提供的插件 API 版本；插件版本声明的 pluginApi 必须与之相等才可安装。 */
 export const PLUGIN_API_VERSION = 3;
 export const PLUGIN_PACKAGE_MAX_BYTES = 30 * 1024 * 1024;

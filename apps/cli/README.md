@@ -1,4 +1,4 @@
-# Infinite Canvas CLI
+# 安逸君画布 CLI
 
 CLI 是完整的本地工作台，拥有独立的界面入口、路由和构建，通过 workbench 与纯 Web 复用画布能力。项目、素材、生成记录、聊天、脚本和插件数据写入指定目录。桌面版使用同一套界面、服务和工作区。
 
@@ -9,7 +9,7 @@ CLI 是完整的本地工作台，拥有独立的界面入口、路由和构建�
 需要 Node.js 22 或更高版本：
 
 ```bash
-npx -y @basketikun/infinite-canvas@latest serve --data-dir ~/Canvas --open
+npx -y @anyijun/canvas@latest serve --data-dir ~/Canvas --open
 ```
 
 默认目录是 `~/.infinite-canvas/workspace`，默认端口是 `17371`；需要时使用 `--port`。不传 `--open` 时在浏览器打开终端显示的「打开地址」即可。
@@ -34,7 +34,7 @@ pnpm dev --data-dir ~/Canvas --open
 内置聊天无需 MCP。外部 Agent 使用页面「设置 → Agent配置」或终端输出的 MCP 配置：`mcp` 子命令读取 `~/.infinite-canvas/canvas-mcp.json`，连接已经启动的服务。
 
 ```bash
-npx -y @basketikun/infinite-canvas@latest mcp
+npx -y @anyijun/canvas@latest mcp
 ```
 
 源码运行时，终端输出的配置使用当前 Node、tsx 与入口绝对路径。也可使用 HTTP MCP 地址 `http://127.0.0.1:17371/mcp`。纯 Web 版不支持外部 Agent 连接。
@@ -47,18 +47,18 @@ npx -y @basketikun/infinite-canvas@latest mcp
 pnpm --dir apps/cli pack
 ```
 
-打包前自动执行构建；仅构建可使用根目录 `pnpm build:cli`。构建先生成 `ui/dist`，再将服务和 shared 打入 `dist/index.js`，并将界面复制到 `dist/ui`，运行时不需要仓库源码。本地验证安装包：`npx -y --package=./basketikun-infinite-canvas-<版本>.tgz infinite-canvas serve`。
+打包前自动执行构建；仅构建可使用根目录 `pnpm build:cli`。构建先生成 `ui/dist`，再将服务和 shared 打入 `dist/index.js`，并将界面复制到 `dist/ui`，运行时不需要仓库源码。本地验证安装包：`npx -y --package=./anyijun-canvas-<版本>.tgz anyijun-canvas serve`。
 
 [架构文档](../docs/content/docs/development/local-server-architecture.mdx) · [MCP 开发说明](../docs/content/docs/development/canvas-mcp.mdx)
 
 ## 插件安装
 
 ```bash
-infinite-canvas plugin registry https://raw.githubusercontent.com/basketikun/infinite-canvas/plugins-dist-v1/index.json --data-dir ~/Canvas
-infinite-canvas plugin add <包名>@<版本> --data-dir ~/Canvas
-infinite-canvas plugin list --data-dir ~/Canvas
-infinite-canvas plugin disable <插件ID> --data-dir ~/Canvas
-infinite-canvas plugin remove <插件ID> --data-dir ~/Canvas
+anyijun-canvas plugin registry https://raw.githubusercontent.com/easymonk/anyijun-canvas/plugins-dist-v1/index.json --data-dir ~/Canvas
+anyijun-canvas plugin add <包名>@<版本> --data-dir ~/Canvas
+anyijun-canvas plugin list --data-dir ~/Canvas
+anyijun-canvas plugin disable <插件ID> --data-dir ~/Canvas
+anyijun-canvas plugin remove <插件ID> --data-dir ~/Canvas
 ```
 
 软件源按工作区保存，也可通过 `add --registry <地址>` 设置。命令行和管理页面共用安装器，插件解压到工作区 `plugins/<插件id>/`。关闭占用工作区的服务后使用命令行；运行中使用页面中的插件管理。

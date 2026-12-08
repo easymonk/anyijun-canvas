@@ -18,7 +18,7 @@ export async function runCli(web: LocalWeb, entryUrl: string) {
             options: { registry: { type: "string" }, "data-dir": { type: "string", default: path.join(homedir(), ".infinite-canvas", "workspace") }, port: { type: "string", default: String(DEFAULT_PORT) }, open: { type: "boolean" }, "skip-plugins": { type: "boolean" }, help: { type: "boolean", short: "h" }, debug: { type: "boolean" } },
         });
         if (values.help) {
-            console.log("用法：infinite-canvas serve [--data-dir <目录>] [--port <端口>] [--open] [--skip-plugins]\n      infinite-canvas mcp\n      infinite-canvas plugin add|update|remove|enable|disable|list|registry\n\nserve 启动画布并把业务数据保存在目录中；mcp 连接已启动的服务。\n--skip-plugins 本次跳过第三方插件启动，保留数据和启用选择，可在插件设置中逐个重新启用。\n需要 Node.js 22 或更高版本。按 Ctrl+C 停止服务。");
+            console.log("用法：anyijun-canvas serve [--data-dir <目录>] [--port <端口>] [--open] [--skip-plugins]\n      anyijun-canvas mcp\n      anyijun-canvas plugin add|update|remove|enable|disable|list|registry\n\nserve 启动画布并把业务数据保存在目录中；mcp 连接已启动的服务。\n--skip-plugins 本次跳过第三方插件启动，保留数据和启用选择，可在插件设置中逐个重新启用。\n需要 Node.js 22 或更高版本。按 Ctrl+C 停止服务。");
         } else if (positionals[0] === "plugin") {
             await runPluginCommand(positionals.slice(1), path.resolve(values["data-dir"]), values.registry);
         } else if (positionals.length === 1 && positionals[0] === "mcp") {
@@ -38,7 +38,7 @@ export async function runCli(web: LocalWeb, entryUrl: string) {
                 return url;
             });
             if (typeof service === "string") {
-                console.log(`无限画布已在运行，直接使用已有服务\n打开地址：${service}\n数据目录：${dataDirectory}`);
+                console.log(`安逸君画布已在运行，直接使用已有服务\n打开地址：${service}\n数据目录：${dataDirectory}`);
                 if (values.open) await open(service).catch(() => console.error("未能自动打开浏览器，请复制上方地址打开。"));
                 return;
             }
@@ -58,8 +58,8 @@ export async function runCli(web: LocalWeb, entryUrl: string) {
                 process.send!({ type: "ready", url: service.url }, (error: Error | null) => { if (error) stop(); });
                 return;
             }
-            console.log(`无限画布\n打开地址：${service.url}\n数据目录：${dataDirectory}\nMCP 地址：${service.url}/mcp`);
-            console.log(JSON.stringify({ mcpServers: { "infinite-canvas": mcp } }, null, 2));
+            console.log(`安逸君画布\n打开地址：${service.url}\n数据目录：${dataDirectory}\nMCP 地址：${service.url}/mcp`);
+            console.log(JSON.stringify({ mcpServers: { "anyijun-canvas": mcp } }, null, 2));
             if (values.open) await open(service.url).catch(() => console.error("未能自动打开浏览器，请复制上方地址打开。"));
         } else {
             throw new Error("INVALID_COMMAND");

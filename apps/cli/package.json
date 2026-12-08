@@ -1,11 +1,11 @@
 {
-  "name": "@basketikun/infinite-canvas",
-  "version": "1.0.0",
+  "name": "@anyijun/canvas",
+  "version": "0.1.2",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
   "bin": {
-    "infinite-canvas": "dist/index.js"
+    "anyijun-canvas": "dist/index.js"
   },
   "files": [
     "dist",
@@ -54,5 +54,19 @@
   "publishConfig": {
     "access": "public"
   },
-  "packageManager": "pnpm@12.6.0"
+  "packageManager": "pnpm@12.6.0",
+  "description": "安逸君画布 · 本地 AI 创作工作台",
+  "keywords": [
+    "canvas",
+    "ai",
+    "image-generation",
+    "video-generation",
+    "mcp"
+  ],
+  "homepage": "https://anyijun.cn/",
+  "author": "安逸君",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/easymonk/anyijun-canvas"
+  }
 }
