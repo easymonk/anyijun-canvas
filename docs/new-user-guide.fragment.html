@@ -1,0 +1,203 @@
+<style>
+.aj-guide{max-width:820px;margin:0 auto;padding:8px 4px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75;color:#1f2328;font-size:16px}
+.aj-guide *{box-sizing:border-box}
+.aj-guide h1{font-size:30px;line-height:1.3;margin:0 0 8px;font-weight:700;letter-spacing:-.02em}
+.aj-guide h2{font-size:21px;margin:40px 0 12px;padding-top:20px;border-top:1px solid #e6e8eb;font-weight:650}
+.aj-guide h3{font-size:17px;margin:26px 0 8px;font-weight:650}
+.aj-guide p{margin:12px 0}
+.aj-guide .aj-lead{color:#57606a;font-size:17px;margin:0 0 16px}
+.aj-guide ul,.aj-guide ol{margin:12px 0;padding-left:22px}
+.aj-guide li{margin:6px 0}
+.aj-guide code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:#f3f4f6;border:1px solid #e6e8eb;border-radius:4px;padding:1px 5px}
+.aj-guide pre{background:#0d1117;color:#e6edf3;border-radius:10px;padding:14px 16px;overflow-x:auto;margin:14px 0;font-size:13.5px;line-height:1.6}
+.aj-guide pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
+.aj-guide table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px;display:block;overflow-x:auto}
+.aj-guide th,.aj-guide td{border:1px solid #e6e8eb;padding:8px 12px;text-align:left;vertical-align:top}
+.aj-guide th{background:#f6f7f8;font-weight:650;white-space:nowrap}
+.aj-guide blockquote{margin:16px 0;padding:10px 16px;border-left:3px solid #d0d7de;background:#f6f7f8;color:#57606a;border-radius:0 6px 6px 0}
+.aj-guide blockquote p{margin:4px 0}
+.aj-guide .aj-tip{border-left-color:#2da44e;background:#f2fbf5;color:#1a7f37}
+.aj-guide .aj-warn{border-left-color:#d4a72c;background:#fdf8ec;color:#9a6700}
+.aj-guide .aj-links{display:flex;flex-wrap:wrap;gap:14px;margin:4px 0 6px;font-size:14.5px}
+.aj-guide .aj-links a{color:#0969da;text-decoration:none}
+.aj-guide .aj-links a:hover{text-decoration:underline}
+.aj-guide a{color:#0969da}
+.aj-guide hr{border:0;border-top:1px solid #e6e8eb;margin:32px 0}
+@media (prefers-color-scheme: dark){
+.aj-guide{color:#e6edf3}
+.aj-guide pre{background:#161b22;border:1px solid #30363d}
+.aj-guide h2{border-top-color:#30363d}
+.aj-guide .aj-lead{color:#8b949e}
+.aj-guide code{background:#161b22;border-color:#30363d}
+.aj-guide th,.aj-guide td{border-color:#30363d}
+.aj-guide th{background:#161b22}
+.aj-guide blockquote{background:#161b22;border-left-color:#30363d;color:#8b949e}
+.aj-guide .aj-tip{background:#0d1f14;border-left-color:#2ea043;color:#3fb950}
+.aj-guide .aj-warn{background:#1f1a0d;border-left-color:#d29922;color:#d29922}
+.aj-guide .aj-links a,.aj-guide a{color:#4493f8}
+.aj-guide hr{border-top-color:#30363d}
+}
+</style>
+
+<div class="aj-guide">
+
+<h1>安逸君画布 · 新用户使用指南</h1>
+<p class="aj-lead">一条命令在本机跑起来，用自己配置的模型渠道生图、生视频、编排画布。</p>
+<div class="aj-links">
+  <a href="https://anyijun.cn" target="_blank" rel="noopener">官网</a>
+  <a href="https://www.npmjs.com/package/@anyijun/canvas" target="_blank" rel="noopener">npm</a>
+  <a href="https://github.com/easymonk/anyijun-canvas" target="_blank" rel="noopener">源码</a>
+</div>
+
+<h2>一、准备环境</h2>
+<p>需要 <strong>Node.js 22 或更高版本</strong>。先确认一下：</p>
+<pre><code>node -v</code></pre>
+<p>如果低于 v22，去 <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a> 装 LTS，或用 nvm / fnm / n 升一下。</p>
+<p>不需要数据库、不需要 Docker、不需要注册账号。</p>
+
+<h2>二、启动</h2>
+<pre><code>npx -y @anyijun/canvas@latest serve --open</code></pre>
+<p>第一次会自动下载（约 6 MB，几十秒），成功后终端会输出：</p>
+<pre><code>安逸君画布
+打开地址：http://127.0.0.1:17371
+数据目录：~/.infinite-canvas/workspace
+MCP 地址：http://127.0.0.1:17371/mcp</code></pre>
+<p>浏览器会自动打开地址。如果没打开，把「打开地址」复制到浏览器即可。</p>
+<p><strong>停止</strong>：终端里按 <code>Ctrl+C</code>。作品和配置都保存在数据目录，下次启动自动接上。</p>
+<h3>常用参数</h3>
+<pre><code>npx -y @anyijun/canvas@latest serve --open                  # 默认端口 17371
+npx -y @anyijun/canvas@latest serve --port 8080 --open      # 换端口
+npx -y @anyijun/canvas@latest serve --data-dir ~/Canvas     # 换数据目录
+npx -y @anyijun/canvas@latest --help                        # 查看全部命令</code></pre>
+
+<h2>三、第一次配置：模型渠道</h2>
+<blockquote class="aj-warn"><p>这一步不做，所有生成按钮都是灰的。</p></blockquote>
+<ol>
+  <li>点右上角 <strong>配置</strong>（齿轮图标）</li>
+  <li>左侧选 <strong>渠道</strong> → 点 <strong>+</strong> 新建</li>
+  <li>填 <strong>服务地址</strong>：OpenAI 兼容的 Base URL，一般以 <code>/v1</code> 结尾，例如 <code>https://api.example.com/v1</code></li>
+  <li>填 <strong>API Key</strong></li>
+  <li>点 <strong>拉取模型列表</strong>，勾选要用的模型，然后给每个模型指定<strong>用途</strong>（生图 / 视频 / 文本 / 音频）</li>
+  <li>关掉设置，回首页点 <strong>选择模型</strong>，选好默认的生图 / 视频 / 文本 / 音频模型</li>
+</ol>
+<p>配置小贴士：</p>
+<ul>
+  <li>同一渠道下可以按 API Key 分成多个<strong>分组</strong>，分别拉取各自的模型</li>
+  <li>模型用途必须选对，选错时生成会报「模型配置不匹配」</li>
+  <li>视频模型对参考图数量有限制，有的最多 9 张，超了会直接失败</li>
+  <li>没有可用渠道时，设置页里有引导卡片，可以联系作者获取</li>
+</ul>
+
+<h2>四、界面导览</h2>
+<table>
+<thead><tr><th>位置</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td>左侧「画布」</td><td>画布库，新建/导入/导出画布</td></tr>
+<tr><td>左侧「创作」</td><td>对话式创作，生成结果落在这里</td></tr>
+<tr><td>左侧「资产」</td><td>生成过的图片、视频、音频</td></tr>
+<tr><td>左侧「素材」</td><td>提示词库（浏览器直连拉取并本地缓存）</td></tr>
+<tr><td>右侧「Agent」</td><td>让渠道里的文本模型直接操作画布</td></tr>
+<tr><td>右上角 配置 / 主题 / 官网</td><td>渠道、插件、对象存储、偏好设置等</td></tr>
+</tbody>
+</table>
+
+<h2>五、生成第一张图</h2>
+<ol>
+  <li>左侧进 <strong>创作</strong></li>
+  <li>上方切到 <strong>图片创作</strong></li>
+  <li>点 <strong>选择模型</strong>，选一个生图模型</li>
+  <li>输入提示词，例如「一只戴墨镜的柴犬，扁平插画，暖色背景」</li>
+  <li>点 <strong>生成</strong>，等待结果</li>
+  <li>生成结果可以下载，也可以放进画布继续编排</li>
+</ol>
+<blockquote><p>生图默认一次出几张、尺寸比例，都可以在模型旁的设置里调。竖屏短视频建议 9:16。</p></blockquote>
+
+<h2>六、画布怎么用</h2>
+<ul>
+  <li><strong>新建画布</strong>：左侧「画布」→ 新建，或画布页右上角</li>
+  <li><strong>加节点</strong>：底部工具条有 文本 / 图片 / 视频 / 音频 / 组，也可以上传资产</li>
+  <li><strong>连线</strong>：从一个节点的连接点拖到另一个节点，表示「参考关系」</li>
+  <li><strong>组</strong>：选中多个节点后成组，移动组会带动成员；组可以作为生成的参考来源</li>
+  <li><strong>视图</strong>：滚轮缩放、空格或拖拽平移，左下角有缩放、右下角有快捷键入口</li>
+  <li><strong>撤销/重做</strong>：工具条上有按钮，Ctrl/⌘ + Z 也可以</li>
+  <li><strong>导入/导出</strong>：画布库支持导入导出，方便换机器或分享</li>
+</ul>
+
+<h2>七、参考图与视频</h2>
+<p><strong>用参考图生成</strong>：把图片放进画布，或直接在创作里上传参考图，生成时它会被当作参考素材传给模型。</p>
+<p><strong>做视频</strong>：选视频模型后有两种模式 ——</p>
+<table>
+<thead><tr><th>模式</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>首尾帧</td><td>两张图分别作为第一帧和最后一帧，做一镜到底的转场</td></tr>
+<tr><td>全能参考</td><td>多张图一起作为参考，模型重新演绎整段视频</td></tr>
+</tbody>
+</table>
+<p>时长范围 <strong>4~30 秒</strong>，具体支持哪些值取决于模型。参考图数量也有上限，超限时上游会直接拒绝。</p>
+
+<h2>八、数据在哪 · 怎么备份</h2>
+<pre><code>~/.infinite-canvas/workspace
+├── projects/      # 画布项目
+├── assets/        # 图片、视频、音频文件
+├── private/       # 渠道密钥、配置（含明文 API Key！）
+├── records/       # 生成记录
+└── scripts/       # 自定义调用脚本</code></pre>
+<ul>
+  <li><strong>备份</strong>：整个目录一起拷走即可</li>
+  <li><strong>换位置</strong>：启动时用 <code>--data-dir /新/路径</code></li>
+  <li><strong>同目录不能跑两个实例</strong>：有目录锁，重复启动会复用已有服务</li>
+</ul>
+
+<h2>九、接 AI 助手（可选）</h2>
+<p>本地版支持 MCP，可以让 Claude Code、Codex 等助手直接操作当前画布。</p>
+<pre><code>claude mcp add anyijun-canvas -- npx -y @anyijun/canvas@latest mcp</code></pre>
+<p>或者按页面 <strong>设置 → Agent配置</strong> 里给出的 JSON 手动添加。</p>
+<p>两条注意事项：</p>
+<ol>
+  <li>使用时<strong>保持画布页面打开</strong>，助手操作的是当前打开的那个画布</li>
+  <li>工具会先读取 <code>projectId</code>，后续操作带上它，避免切画布后误改</li>
+</ol>
+
+<h2>十、常见问题</h2>
+<h3>打不开 / <code>--open</code> 没反应</h3>
+<p>手动把终端里的「打开地址」复制到浏览器，通常是浏览器没被自动唤起。</p>
+<h3>端口被占用</h3>
+<p>换个端口：<code>serve --port 8080</code>。或先停掉占用 17371 的程序。</p>
+<h3>拉不到模型列表</h3>
+<ul>
+  <li>Base URL 是否以 <code>/v1</code> 结尾</li>
+  <li>API Key 是否有权限</li>
+  <li>该中转站是否要求额外的请求头或路径</li>
+  <li>网络能否直连该地址</li>
+</ul>
+<h3>生成失败</h3>
+<ul>
+  <li>该模型有没有配置<strong>调用方式</strong>（设置里每个模型都有「选择调用方式」）</li>
+  <li>模型用途是否选对（生图模型选了视频用途必失败）</li>
+  <li>账户额度 / 该模型是否真的支持这种输入</li>
+  <li>参考图数量是否超过模型上限</li>
+</ul>
+<h3>提示词库 / 插件市场拉不下来</h3>
+<p>需要浏览器能访问 <code>raw.githubusercontent.com</code>，网络不通时会一直转圈。可以在设置里换提示词来源或插件源。</p>
+<h3>生成到一半关掉网页</h3>
+<p>页面负责发起和轮询任务，关掉后不保证继续生成；重新打开后可在记录里查看状态。</p>
+
+<h2>十一、安全须知</h2>
+<blockquote class="aj-warn">
+  <p><strong>本地版只适合自己在本机用</strong>，它没有登录保护，任何能访问这个地址的人都能看到你的作品、使用你的模型密钥。</p>
+</blockquote>
+<ul>
+  <li><strong>API Key 以明文保存在数据目录</strong>里，分享 <code>workspace</code> 目录前先清掉 <code>private/</code></li>
+  <li>需要多人访问，请自行二次开发加鉴权，或部署纯 Web 版</li>
+  <li>密钥泄露后立即到渠道后台作废并重新生成</li>
+</ul>
+
+<h2>十二、升级与卸载</h2>
+<p><strong>升级</strong>：<code>npx</code> 每次都会检查最新版，直接重跑启动命令即可。</p>
+<pre><code>npx -y @anyijun/canvas@latest serve --open</code></pre>
+<p><strong>清理安装缓存</strong>（包本身不带状态，删掉缓存不影响作品）：</p>
+<pre><code>rm -rf ~/.npm/_npx</code></pre>
+<p><strong>彻底卸载</strong>：删掉数据目录 + 缓存目录即可，没有系统级安装。</p>
+<pre><code>rm -rf ~/.infinite-canvas ~/.npm/_npx</code></pre>
+
+</div>
