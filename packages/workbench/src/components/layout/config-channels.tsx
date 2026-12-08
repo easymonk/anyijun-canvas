@@ -133,6 +133,13 @@ function ChannelSponsorPicker({ onPick }: { onPick: (sponsor: ChannelSponsor) =>
             <p className="m-0 min-w-0 truncate text-right text-xs text-(--channel-secondary)">选择后自动填写渠道名称和服务地址；也可在上方手动填写地址，填写 API Key 后拉取模型列表。</p>
         </div>
         <div className="thin-scrollbar mt-4 grid min-h-0 flex-1 content-start gap-3 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-2">
+            {!channelSponsors.length ? <div className="rounded-xl border border-dashed border-(--channel-line) p-4 sm:col-span-2">
+                <p className="m-0 text-sm font-semibold">需要图片 / 视频生成模型？</p>
+                <p className="mt-1 text-xs leading-5 text-(--channel-secondary)">可以联系安逸君，按需提供可用的生成 API 渠道；也可以在上方手动填写服务地址和 API Key 自行接入。</p>
+                <Button type="button" variant="outline" size="xs" className="mt-3" onClick={() => window.open("https://anyijun.cn/", "_blank", "noopener,noreferrer")}>
+                    <ExternalLink aria-hidden className="size-3" />anyijun.cn
+                </Button>
+            </div> : null}
             {channelSponsors.map((sponsor) => {
                 return <div key={sponsor.id} className="flex min-w-0 items-center rounded-xl border border-(--channel-line) transition-colors hover:bg-(--settings-hover)">
                     <button type="button" onClick={() => onPick(sponsor)} className="flex min-w-0 flex-1 items-center gap-3 p-3 text-left">

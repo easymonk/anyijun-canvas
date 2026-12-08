@@ -134,6 +134,10 @@ export function AppSidebar({ items, brand, collapsed = false, onToggle }: Pick<P
                 </Link>) : <Empty>暂无画布</Empty>}
             </Section>
         </div>
+        {!folded ? <div className="flex shrink-0 items-center justify-between border-t border-border/70 px-4 py-2.5 text-[11px] text-muted-foreground">
+            <span className="min-w-0 truncate">安逸君画布</span>
+            <a href="https://anyijun.cn/" target="_blank" rel="noopener noreferrer" className="shrink-0 transition hover:text-foreground">anyijun.cn</a>
+        </div> : null}
         {folded ? <div className="flex shrink-0 justify-center pb-3"><button type="button" onClick={onToggle} aria-label="展开侧栏" title="展开侧栏" className="grid size-8 place-items-center rounded-md text-muted-foreground cursor-pointer transition hover:text-foreground"><PanelLeftOpen className="size-4" /></button></div> : null}
     </motion.aside>
     <Dialog.Root open={Boolean(renameTarget)} onOpenChange={(open) => { if (!open && !busy) setRenameTarget(null); }}>
